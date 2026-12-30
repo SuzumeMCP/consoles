@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "consoles": [
+    {
+      "id": "console-web",
+      "name": "console-web",
+      "description": "Administrator WebUI / PWA (Admin Profile)",
+      "kind": "official",
+      "repo": "https://github.com/SuzumeMCP/console-web"
+    },
+    {
+      "id": "console-cli",
+      "name": "console-cli",
+      "description": "suzumectl — GUI-free administrator CLI",
+      "kind": "official",
+      "repo": "https://github.com/SuzumeMCP/console-cli"
+    }
+  ]
+}
