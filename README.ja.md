@@ -23,10 +23,11 @@
 
 | コンソール | 形態 | 特徴 | リポジトリ |
 | :--- | :--- | :--- | :--- |
-| **console-web** | 管理者 WebUI / PWA | Admin Profile（`/admin/v0`）向けの同一オリジン UI。Web Locks API / `BroadcastChannel` によるトークン更新のシングルフライト。WebAuthn / Passkey ＋ TOTP ＋ ECDSA P-256 端末鍵のパスワードレス認証 | [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) |
-| **console-cli** | `suzumectl`（管理者 CLI） | GUI 依存ゼロ。1 リポジトリをクロスコンパイルして全 OS に対応。SSH 経由の復旧と常時 2 ステップの OAuth 承認。`/run/suzumemcp/admin.sock` によるローカル管理 | [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) |
+| **console-web** | 管理者 WebUI / PWA | Console Profile（`/console/v0`）向けの同一オリジン UI。Web Locks API / `BroadcastChannel` によるトークン更新のシングルフライト。WebAuthn / Passkey ＋ TOTP ＋ ECDSA P-256 端末鍵のパスワードレス認証 | [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) |
+| **console-cli** | `suzumectl`（管理者 CLI） | GUI 依存ゼロ。1 リポジトリをクロスコンパイルして全 OS に対応。SSH 経由の復旧と常時 2 ステップの OAuth 承認。`/run/suzumemcp/console.sock` によるローカル管理 | [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) |
 
-- 🔐 どちらのコンソールも SuzumeMCP Server の **Admin Profile**（`/admin/v0`）を操作し、パスワードレスな Admin 認証を共有します。
+- 🔐 どちらのコンソールも SuzumeMCP Server の **Console Profile**（`/console/v0`）を操作し、パスワードレスな Console 認証を共有します。
+- 📱 将来 Android / iOS などのネイティブアプリを作る予定です。各コンソールは接続時に Server の API 版・機能（`GET /api/v0/meta` の `api_version`・`features`）を確認します。
 - 🧭 `console-web` は同一オリジン配信のブラウザ体験を、`console-cli` はローカル復旧・OAuth コード／DCR 承認・SSH 経由のリモート管理を担います。
 
 ## 📒 registry.json
@@ -38,7 +39,7 @@
     {
       "id": "console-web",
       "name": "console-web",
-      "description": "Administrator WebUI / PWA (Admin Profile)",
+      "description": "Administrator WebUI / PWA (Console Profile)",
       "kind": "official",
       "repo": "https://github.com/SuzumeMCP/console-web"
     },
@@ -71,13 +72,13 @@
 | リポジトリ | 役割 |
 | :--- | :--- |
 | [`SuzumeMCP/.github`](https://github.com/SuzumeMCP/.github) | Organization プロフィールと全リポジトリ共通のコミュニティファイル（Issue / PR テンプレート・セキュリティポリシー・コントリビューションガイド） |
-| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go 製エンジン、4 Profile（MCP / Admin / API / Board）、`docs/` の正本仕様 |
+| [`SuzumeMCP/server`](https://github.com/SuzumeMCP/server) | SuzumeMCP Server — Go 製エンジン、4 Profile（MCP / Console / API / Board）、`docs/` の正本仕様 |
 | [`SuzumeMCP/suzume-node-protocol`](https://github.com/SuzumeMCP/suzume-node-protocol) | Suzume Node Protocol 公式仕様書・機械可読スキーマバンドル（`v0.2.0`） |
 | [`SuzumeMCP/nodes`](https://github.com/SuzumeMCP/nodes) | 公式＆コミュニティ Nodes のカタログレジストリ（`registry.json`） |
 | [`SuzumeMCP/consoles`](https://github.com/SuzumeMCP/consoles) | 管理コンソールのカタログ — `console-web` と `console-cli` をまとめて紹介 |
-| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | 管理者 WebUI / PWA（Admin Profile） |
+| [`SuzumeMCP/console-web`](https://github.com/SuzumeMCP/console-web) | 管理者 WebUI / PWA（Console Profile） |
 | [`SuzumeMCP/console-cli`](https://github.com/SuzumeMCP/console-cli) | `suzumectl` — GUI 依存ゼロの管理者 CLI、クロスコンパイルで全 OS 対応 |
-| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | 総合案内・アーキテクチャ仕様・API の Single Source of Truth・統合 Stable / PreRelease リリースの umbrella リポジトリ |
+| [`SuzumeMCP/suzumemcp`](https://github.com/SuzumeMCP/suzumemcp) | 総合案内・リリース／配布アーキテクチャ・統合 Stable / PreRelease リリースの umbrella リポジトリ |
 | [`SuzumeMCP/suzumemcp.github.io`](https://github.com/SuzumeMCP/suzumemcp.github.io) | ランディングページ・ドキュメントサイト・自動更新 JSON（`/update/stable.json`, `/update/prerelease.json`） |
 | [`SuzumeMCP/apt`](https://github.com/SuzumeMCP/apt) | Debian / Ubuntu 向け APT リポジトリのメタデータ＆公開鍵（`/apt/`） |
 | [`SuzumeMCP/rpm`](https://github.com/SuzumeMCP/rpm) | Fedora / RHEL 向け DNF/RPM リポジトリのメタデータ＆公開鍵（`/rpm/`） |
@@ -101,7 +102,7 @@ SuzumeMCP は **セルフホストのソフトウェア** です。SuzumeMCP に
 
 - ✅ 自前のサーバーでの運用、改修、自社製品への組み込み、自社の顧客や従業員への提供は、Apache License 2.0 の下で歓迎します（良識ある企業の利用も歓迎）。
 - ⚠️ SuzumeMCP を使ったサービスを運用する場合でも、SuzumeMCP 公式のサービスであるかのように表示したり、公式の推奨・提携・関連があると示唆したりしないでください。
-- 🚫 **Apache License 2.0 第6条** に基づき、事前の書面による許可なく、「SuzumeMCP」の名称・ワードマーク・ロゴを、ホスティングサービスの名称・ドメイン・ブランディングや、公式の推奨・提携の宣伝に使用することはできません。詳しくは [NOTICE](NOTICE) を見てね。
+- 🚫 **Apache License 2.0 第6条** に基づき、事前の書面による許可なく、「SuzumeMCP」の名称・ワードマーク・ロゴを、ホスティングサービスの名称・ドメイン・ブランディングや、公式の推奨・提携の宣伝に使用することはできません。詳しくは [TRADEMARK.md](https://github.com/SuzumeMCP/.github/blob/main/TRADEMARK.md) と [NOTICE](NOTICE) を見てね。
 
 ## 📜 ライセンス
 

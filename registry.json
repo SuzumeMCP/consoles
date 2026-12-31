@@ -4,7 +4,7 @@
     {
       "id": "console-web",
       "name": "console-web",
-      "description": "Administrator WebUI / PWA (Admin Profile)",
+      "description": "Administrator WebUI / PWA (Console Profile)",
       "kind": "official",
       "repo": "https://github.com/SuzumeMCP/console-web"
     },
